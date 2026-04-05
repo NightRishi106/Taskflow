@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "Todo": {
+      "title": "Todo",
+      "description": "A single task or todo item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number", "description": "Unique identifier for the todo" },
+        "text": { "type": "string", "description": "The task description" },
+        "completed": { "type": "boolean", "description": "Whether the task is finished" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the task was created" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"], "description": "Task priority level" },
+        "dueDate": { "type": "string", "description": "Optional due date (YYYY-MM-DD)" },
+        "dueTime": { "type": "string", "description": "Optional due time (HH:MM)" },
+        "notes": { "type": "string", "description": "Optional notes for the task" },
+        "subTasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "number" },
+              "text": { "type": "string" },
+              "completed": { "type": "boolean" }
+            },
+            "required": ["id", "text", "completed"]
+          },
+          "description": "List of sub-tasks"
+        }
+      },
+      "required": ["id", "text", "completed", "createdAt", "priority"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/todos/{todoId}": {
+      "schema": "Todo",
+      "description": "User-specific todo items"
+    }
+  }
+}

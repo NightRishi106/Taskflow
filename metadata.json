@@ -1,0 +1,5 @@
+{
+  "name": "TaskFlow CRUD Todo",
+  "description": "A comprehensive Todo application featuring full CRUD operations, filtering, task persistence, and smooth animations.",
+  "requestFramePermissions": []
+}
